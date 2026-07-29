@@ -1,126 +1,90 @@
 # Archaeoia
 
-> A Minecraft Java Edition modpack that disseminates real-world archaeological methods through immersive, realistic excavation gameplay.
+> A Fabric mod for Minecraft 1.21.4 / 26.2 (Fabric Loader, Java 25) that brings real-world archaeological excavation methods, 3D sub-voxel trenching, and field recording into Minecraft.
 
 ---
 
 ## Overview
 
-**Archaeoia** is a Minecraft Java Edition modpack designed to simulate and teach archaeological fieldwork. Players engage with genuine methodologies — from site survey and geophysical prospection to careful stratigraphic excavation — all within a procedurally enriched world. The modpack is built to work in any standard Minecraft world or custom downloaded map.
-
-### Recommended Texture Pack
-
-Archaeoia is designed to be used alongside the **[Prime Mods texture packs](https://www.primemods.net)**:
-
-- **Minimum:** Free HD (32×) — required for the detail layer system to render correctly
-- **Recommended:** Paid 128× — unlocks full visual fidelity of excavation layers, archaeological features, and artifact surfaces
-
-The increased pixel resolution is not cosmetic — it is functional. More pixels per block face allow the excavation system to render partial-block scraping, soil layer differentiation, and surface textures that communicate stratigraphic context to the player. The higher the resolution, the more realistic and meaningful the visual feedback during excavation.
+**Archaeoia** is a Minecraft Fabric mod designed to simulate authentic archaeological fieldwork. Players engage with genuine methodologies — from non-invasive geophysical prospection (GPR & Magnetometer) and site demarcation to careful 32x32 sub-voxel stratigraphic excavation — all within a procedurally enriched world.
 
 ---
 
-## Part 1: The Dig
+## Core Features
 
-The Dig is the core system of Archaeoia. It simulates archaeological excavation at the block level, replacing brute-force block breaking with a nuanced, layer-sensitive excavation workflow.
+### 1. High-Definition 128x128 Built-In Textures
+- **Tools & Equipment**: All tools (Trowel, Shovel, Brush, GPR Scanner, Magnetometer) ship with custom **128x128 HD pixel art textures** with specular metallic highlights, wood grain, illuminated LCD screens, and copper ferrules.
+- **Finds & Reconstruction**: High-definition textures for Pottery Sherds, Animal Bones, Bronze Pins, Flint Debitage, Context Sheets, Harris Matrixes, and Kintsugi Reconstructed Vessels.
+- **Handheld Item Models**: Tools use `"parent": "minecraft:item/handheld"`, naturally extending the working edge forward when held in hand.
 
-### 1.1 Site Demarcation — The Site Poles
+### 2. 32x32 Sub-Voxel Trenching Engine
+- **32x32 Heightmap Grid**: Each `ExcavationBlock` contains 1,024 interactive sub-columns (0.03125 block length per sub-cell).
+- **Even-Surface Stratigraphic Scraping**: Troweling automatically flattens targeted sub-columns down to a uniform layer depth, producing clean, flat, level archaeological trench floors.
+- **Full Double-Sided Mesh Renderer**: Renders smooth top surfaces and connecting side walls without OpenGL back-face culling bugs.
 
-To initiate an excavation, the player places **4 Site Poles** in a square configuration. Once the fourth pole is placed:
+### 3. Stratified 3D Visual Artifact Unearthing
+- **Randomized Buried Depths**: Embedded finds are buried at random stratified depth levels inside the block (`findDepth = 2..12`).
+- **Progressive Exposure**: 3D artifact models (skulls/ribcages, ceramic vessel sherds, bronze pins, flint flakes) remain hidden under soil layers and **emerge visually in the trench** once you trowel down to their depth.
+- **Authentic Material Textures**: 3D artifacts inside trenches render using dedicated block atlas textures (`bone_block_top`, `terracotta`, `raw_copper_block`, `deepslate`).
 
-- Every block within the bounded area, from the surface down to the **first stone layer** encountered, is converted into **Excavation Block variants**.
-- These variants are visually identical to the original blocks but carry internal excavation data: layer depth, embedded features, and find probability.
-- The conversion is **contained entirely within the demarcated area**, ensuring no world-wide performance impact. This makes the system compatible with vanilla Minecraft worlds and any custom map.
+### 4. Progressive 3D Brushing & Dusting
+- **Dusting Particle Effects**: Brushing an excavation block emits dirt block dusting particles (`ParticleTypes.BLOCK`) and plays brushing sound effects.
+- **Multi-Stage Unearthing**: Brushing an exposed find gradually removes soil around the object (33%, 66%, 100% revealed) before cleanly extracting the pristine artifact item into your hands.
 
-### 1.2 Excavation Tools
+---
 
-| Tool | Behaviour |
+## Excavation Tools & Survey Gear
+
+| Tool | Description |
 |---|---|
-| **Trowel** | The primary excavation instrument. Removes partial surfaces from Excavation Blocks in smooth, curved sweeps — not full-face removal. Only the area directly contacted is affected. Models precise stratigraphic scraping. |
-| **Shovel (modified)** | Removes larger volumes but creates irregular **holes** rather than clearing whole blocks. Useful for rapid overburden removal but risks disturbing features beneath. |
-| **Brush** *(planned)* | Fine-detail tool for cleaning around fragile finds. Reduces breakage probability on delicate objects. |
-
-Excavation with the Trowel operates on a **sub-block surface system**: a single block face is subdivided into a grid of interactive segments. Each trowel stroke removes one or more contiguous segments, exposing the layer beneath or revealing an embedded archaeological feature.
-
-### 1.3 Site Types
-
-When a site is demarcated, the system **randomly assigns a site type**, which governs the stratigraphic sequence, embedded finds, and feature density within the Excavation Blocks. The three primary categories are:
-
-#### 🏛 Buried Ruins
-Structural remains of a built environment. Expect dressed stone, collapsed walls, ceramic assemblages, and post holes. Stratigraphic layers reflect construction, use, and abandonment phases.
-
-#### 🪨 Stone Age Site
-Open-air or cave context. Flint knapping debris (debitage), animal bones, charcoal lenses, and postholes. Layers are typically less compressed but more fragile. Bone finds are common and require careful handling.
-
-#### 🥉 Bronze Age Site
-Settlement or burial context. Expect bronze objects (pins, blades, fragments), pottery, and occasionally wooden organic remains. Some features require sequential removal — disturbing them out of order may fragment the find.
-
-> Sub-categories (e.g., Iron Age, Neolithic, Roman, underwater context) will be added in future versions.
-
-### 1.4 Archaeological Features and Finds
-
-Excavation Blocks contain embedded **features** and **finds** distributed probabilistically through the stratigraphic column:
-
-- **Features** are structural elements (post holes, hearths, pit fills) that span multiple blocks and must be excavated as a unit.
-- **Finds** are discrete objects (pottery sherds, lithics, coins, faunal remains) embedded at specific layer positions.
-- **Fragile finds** (e.g., small bones, thin bronze objects) carry a **breakage probability** that increases with aggressive tooling. Using a shovel near flagged fragile finds risks fragmenting them.
-- Upon completing the excavation of a feature or find cluster, the player **receives the object(s)** as inventory items — complete if handled carefully, fragmented if not.
-- Fragmented objects can potentially be **reconstructed** at a finds processing table (planned feature).
-
-### 1.5 Geophysical Survey Methods
-
-Before committing to a full excavation, players can deploy non-invasive survey instruments to detect sub-surface anomalies:
-
-| Method | In-Game Implementation |
-|---|---|
-| **Ground-Penetrating Radar (GPR)** | A handheld device the player sweeps across the surface. Returns a visual readout (2D slice render) showing depth and density contrasts — indicates buried features without exposing them. |
-| **Magnetometry** | A walking survey tool. Detects ferrous and fired-clay anomalies (hearths, kilns, iron objects). Produces a grayscale plan view of the surveyed area. |
-| **Resistivity** *(planned)* | Detects soil moisture contrasts, useful for locating pits and ditches. |
-
-Survey instruments operate on the same bounded area system as the excavation and return **data artefacts** (maps, readout items) that the player can keep, share, or use to plan their trench placement.
+| **Pointing Trowel** | The primary excavation tool. Scrapes flat, level sub-voxel layers across the trench surface. |
+| **Modified Shovel** | Quickly clears larger soil volumes. |
+| **Archaeological Brush** | Delicate cleaning tool. Emits dirt dusting particles and unearths exposed 3D finds step-by-step. |
+| **GPR Scanner** | Handheld radar unit showing subsurface anomaly reflections on an illuminated green LCD screen. |
+| **Magnetometer** | Non-invasive prospection pole detecting magnetic/ferrous anomalies. |
+| **Site Poles** | Placed in a 4-corner configuration to bound and convert standard dirt into interactive `ExcavationBlock` variants. |
 
 ---
 
-## Technical Architecture
+## Artifact Finds & Field Recording
 
-### Block System
-- Excavation Blocks are registered as **block variants** with custom NBT data storing: layer index, feature ID, find ID array, and fragility flag.
-- Sub-block surface state is tracked per block using a **16×16 bitmask** (matching the pixel grid of a 16× texture base, scalable with texture pack resolution).
-- The bitmask is updated on trowel interaction and drives which texture segments are rendered as "removed".
-
-### World Integration
-- Site Poles trigger a **bounded world scan** on placement of the fourth pole. Only blocks within the XZ bounding box and above the first encountered `minecraft:stone` (or stone-equivalent) layer are converted.
-- No chunk-wide or world-wide modifications are made. The system is additive and reversible.
-- Compatible with: vanilla world generation, superflat, and externally downloaded maps.
-
-### Texture Pack Integration
-- The sub-block rendering system requires a minimum of **32× resolution** to display meaningful partial-removal states.
-- At **128×**, each block face has sufficient pixels to render fine scraping textures, soil colour gradients, and embedded object silhouettes visible before full exposure.
-- Texture atlases for Excavation Block variants are provided in `/resourcepacks/archaeoia-textures/`.
+- **Find Types**:
+  - `pottery_sherd` (Terracotta ceramic fragment with painted geometric band motifs)
+  - `animal_bone` (Weathered bone fragment)
+  - `bronze_pin` (Ornamental bronze pin with verdigris patina)
+  - `flint_debitage` (Knapped chert stone flake with conchoidal fracture lines)
+- **Field Recording**:
+  - `context_sheet` (Archaeological context logging clipboard)
+  - `harris_matrix` (Stratigraphic matrix relationship diagram)
+- **Reconstruction**:
+  - `finds_processing_table` (Workbench for processing sherds)
+  - `reconstructed_vessel` (Restored ceramic vessel assembled from sherds with gold kintsugi repairs)
 
 ---
 
-## Roadmap
+## Technical Specifications
 
-- [x] Core concept and architecture (Part 1: The Dig)
-- [x] Site Pole mechanics and bounded conversion system
-- [x] Trowel and Shovel sub-block interaction engine
-- [x] Stratigraphic layer rendering with texture pack integration
-- [x] GPR and Magnetometry survey tools
-- [x] Stone Age, Bronze Age, and Buried Ruins site type generation
-- [x] Fragility system and find breakage logic
-- [x] Finds processing table and object reconstruction
-- [x] Additional site type sub-categories (Neolithic Barrow, Roman Villa, Hillfort, Shipwreck)
-- [x] Field recording system (context sheets, Harris Matrix integration)
-- [x] Multiplayer synchronisation of excavation state
+- **Minecraft Version**: 26.2 (1.21.4)
+- **Mod Loader**: Fabric Loader (Java 25)
+- **Dependencies**: Fabric API
+- **Render Engine**: `BlockEntityRenderer` with custom vertex consumers, normalized sprite UV coordinates, and `RenderTypes.solidMovingBlock()`
 
 ---
 
-## Contributing
+## Building & Installation
 
-Contributions are welcome. Please open an issue before submitting a pull request for new features. For questions about the archaeological methodology underpinning design decisions, open a discussion thread.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/MarcoJ03rgensen/Archaeoia.git
+   ```
+2. Build the mod JAR using Gradle:
+   ```bash
+   ./gradlew clean build
+   ```
+3. Copy `build/libs/archaeoia-1.0.0.jar` into your `.minecraft/mods/` directory.
 
 ---
 
 ## License
 
-To be determined. All archaeological content is based on peer-reviewed field methodologies.
+All rights reserved. Archaeological methodologies based on standard field practices.
