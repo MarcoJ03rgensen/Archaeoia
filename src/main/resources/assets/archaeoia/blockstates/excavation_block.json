@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "archaeoia:block/excavation_block"
+    }
+  }
+}

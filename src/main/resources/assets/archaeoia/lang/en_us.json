@@ -1,0 +1,29 @@
+{
+  "block.archaeoia.site_pole": "Site Pole",
+  "block.archaeoia.excavation_block": "Excavation Block",
+  "block.archaeoia.finds_processing_table": "Finds Processing Table",
+
+  "item.archaeoia.trowel": "Archaeological Trowel",
+  "item.archaeoia.modified_shovel": "Modified Excavation Shovel",
+  "item.archaeoia.archaeological_brush": "Fine Excavation Brush",
+  "item.archaeoia.gpr_scanner": "Ground-Penetrating Radar (GPR)",
+  "item.archaeoia.magnetometer": "Fluxgate Magnetometer",
+
+  "item.archaeoia.context_sheet": "Field Context Sheet",
+  "item.archaeoia.harris_matrix": "Harris Matrix Diagram",
+
+  "item.archaeoia.pottery_sherd": "Pottery Sherd",
+  "item.archaeoia.flint_debitage": "Flint Debitage",
+  "item.archaeoia.animal_bone": "Faunal Bone Fragment",
+  "item.archaeoia.bronze_pin": "Bronze Dress Pin",
+
+  "item.archaeoia.reconstructed_vessel": "Reconstructed Ceramic Vessel",
+
+  "site.archaeoia.buried_ruins": "Buried Ruins Context",
+  "site.archaeoia.stone_age": "Stone Age Horizon",
+  "site.archaeoia.bronze_age": "Bronze Age Stratification",
+  "site.archaeoia.neolithic_barrow": "Neolithic Long Barrow",
+  "site.archaeoia.roman_villa": "Roman Villa Complex",
+  "site.archaeoia.iron_age_hillfort": "Iron Age Hillfort",
+  "site.archaeoia.underwater_shipwreck": "Underwater Shipwreck Context"
+}

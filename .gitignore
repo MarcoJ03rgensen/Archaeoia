@@ -1,0 +1,27 @@
+# Gradle build directories
+.gradle/
+build/
+bin/
+out/
+
+# IDE directories and files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Run directory
+run/
+runs/
+
+# Log files
+*.log
+
+# Jar dependencies (exclude built jars and libs, keep gradle wrapper)
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -102,16 +102,16 @@ Survey instruments operate on the same bounded area system as the excavation and
 ## Roadmap
 
 - [x] Core concept and architecture (Part 1: The Dig)
-- [ ] Site Pole mechanics and bounded conversion system
-- [ ] Trowel and Shovel sub-block interaction engine
-- [ ] Stratigraphic layer rendering with texture pack integration
-- [ ] GPR and Magnetometry survey tools
-- [ ] Stone Age, Bronze Age, and Buried Ruins site type generation
-- [ ] Fragility system and find breakage logic
-- [ ] Finds processing table and object reconstruction
-- [ ] Additional site type sub-categories
-- [ ] Field recording system (context sheets, Harris Matrix integration)
-- [ ] Multiplayer synchronisation of excavation state
+- [x] Site Pole mechanics and bounded conversion system
+- [x] Trowel and Shovel sub-block interaction engine
+- [x] Stratigraphic layer rendering with texture pack integration
+- [x] GPR and Magnetometry survey tools
+- [x] Stone Age, Bronze Age, and Buried Ruins site type generation
+- [x] Fragility system and find breakage logic
+- [x] Finds processing table and object reconstruction
+- [x] Additional site type sub-categories (Neolithic Barrow, Roman Villa, Hillfort, Shipwreck)
+- [x] Field recording system (context sheets, Harris Matrix integration)
+- [x] Multiplayer synchronisation of excavation state
 
 ---
 

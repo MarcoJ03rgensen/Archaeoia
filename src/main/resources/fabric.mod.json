@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "archaeoia",
+  "version": "${version}",
+  "name": "Archaeoia",
+  "description": "A Minecraft Java Edition mod that disseminates real-world archaeological methods through immersive, realistic excavation gameplay.",
+  "authors": [
+    "Archaeoia Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com",
+    "sources": "https://github.com"
+  },
+  "license": "MIT",
+  "icon": "assets/archaeoia/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.archaeoia.ArchaeoiaMod"
+    ],
+    "client": [
+      "net.archaeoia.client.ArchaeoiaClientMod"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
